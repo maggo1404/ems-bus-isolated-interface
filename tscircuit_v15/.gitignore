@@ -1,0 +1,6 @@
+dist/
+.tscircuit/
+.tscircuit-build-history/
+node_modules
+__pycache__/
+.tsci/
