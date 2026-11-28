@@ -1,0 +1,37 @@
+LCSC,Designators,Part,JLC class,JLC stock (2026-11-28),Assembly Type,PCBA Type
+C107120,C1,CC0805JRNPO9BN680 Yageo,Extended,67307,SMT Assembly,Economic and Standard
+C15850,C2 C10,CL21A106KAYNNNE Samsung,Basic,9229206,SMT Assembly,Economic and Standard
+C46653,C3,CL21B102KBCNNNC Samsung,Basic,1057825,SMT Assembly,Economic and Standard
+C1717,C4,0805B152K500NT FH,Preferred,87452,SMT Assembly,Economic and Standard
+C1744,C5,0805B472K500NT FH,Basic,196107,SMT Assembly,Economic and Standard
+C49678,C6 C7 C8 C9 C13,CC0805KRX7R9BB104 Yageo,Basic,19436403,SMT Assembly,Economic and Standard
+C12891,C11,CL31A226KAHNNNE Samsung,Basic,3626961,SMT Assembly,Economic and Standard
+C46550439,C12,PA25V2200M10x17 jieerrui (Polymer-Al THT),Extended,12882,Wave Soldering,Economic and Standard
+C22466362,D1 D2 D3 D4 D5,BAT42W hongjiacheng,Preferred,21327,SMT Assembly,Economic and Standard
+C81598,D6,1N4148W Semtech,Basic,4110031,SMT Assembly,Economic and Standard
+C8598,D7,B5819W SL Changjing,Basic,1031562,SMT Assembly,Economic and Standard
+C910822,F1 F2,BSMD0805-050-24V BHFUSE,Extended,134319,SMT Assembly,Economic and Standard
+C98021,L1 L2,LQH32PN4R7NN0L Murata,Extended,5885,SMT Assembly,Economic and Standard
+C43183,L3,SWPA5020S4R7MT Sunlord,Extended,1631,SMT Assembly,Economic and Standard
+C84256,LD1,NCD0805R1 NationStar,Basic,3407509,SMT Assembly,Economic and Standard
+C2296,LD2 LD3,KT-0805Y Kento,Basic,388283,SMT Assembly,Economic and Standard
+C92651,OC1,6N137S-TA1-L Lite-On,Extended,63652,SMT Assembly,Economic and Standard
+C336082,OC2,6N136S-TA1-L Lite-On,Extended,8635,SMT Assembly,Economic and Standard
+C441236,P1,KF2EDGRC-5.08-2P Cixi Kefa,Extended,21017,Wave Soldering,Economic and Standard
+C32713270,P2,HX PZ2.54-1x4P ZZ hanxia,Extended,104757,Wave Soldering,Economic and Standard
+C20069155,Q1,BC817-40 hongjiacheng,Preferred,125792,SMT Assembly,Economic and Standard
+C17414,R1 R7,0805W8F1002T5E Uniroyal,Basic,43034478,SMT Assembly,Economic and Standard
+C53284030,R2 R3 R4,CL2010FN68RB Changlong,Extended,23487,SMT Assembly,Economic and Standard
+C17655,R5,0805W8F3900T5E Uniroyal,Basic,1043366,SMT Assembly,Economic and Standard
+C17713,R6,0805W8F4702T5E Uniroyal,Basic,1113524,SMT Assembly,Economic and Standard
+C149504,R8 R16,0805W8F1003T5E Uniroyal,Basic,2570635,SMT Assembly,Economic and Standard
+C17673,R9 R11,0805W8F4701T5E Uniroyal,Basic,4918424,SMT Assembly,Economic and Standard
+C17710,R10,0805W8F4700T5E Uniroyal,Basic,1484913,SMT Assembly,Economic and Standard
+C17772,R12,0805W8F6801T5E Uniroyal,Basic,370793,SMT Assembly,Economic and Standard
+C26010,R13,0805W8F3301T5E Uniroyal,Basic,1379190,SMT Assembly,Economic and Standard
+C17471,R14,0805W8F1500T5E Uniroyal,Basic,525113,SMT Assembly,Economic and Standard
+C17384,R15,0805W8F1301T5E Uniroyal,Extended,114510,SMT Assembly,Economic and Standard
+C17379,R17,0805W8F1201T5E Uniroyal,Basic,1262683,SMT Assembly,Economic and Standard
+C17630,R18 R19,0805W8F3300T5E Uniroyal,Basic,1362602,SMT Assembly,Economic and Standard
+C7955,U1,LM393DR2G onsemi,Basic,265363,SMT Assembly,Economic and Standard
+C371172,U2,JW5017SSOTB#TRPBF JoulWatt,Extended,17795,SMT Assembly,Economic and Standard
