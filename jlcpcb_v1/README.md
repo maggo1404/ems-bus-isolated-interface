@@ -34,9 +34,9 @@ Benoetigt `lxml`, `gerbonara`, `cairosvg`, `pillow`.
 ## BOM: Teilewahl und Ergaenzungen gegenueber V1
 
 Es gelten die **angepassten V2-Werte**, soweit sie 1:1 auf V1-Pads passen (nur Wert-/Typtausch, keine neuen Teile). Alle Teile sind laut JLC-Teileseite **"PCBA Type: Economic and Standard"**
-(Kontrolle am 2026-11-28 live gegen `jlcpcb.com/partdetail`, siehe `PARTS_CHECK.csv`); **kein Teil ist "Standard Only"**. Alle haben Lager >= 1,6k.
+(Kontrolle am 2026-11-28 live gegen `jlcpcb.com/partdetail`, siehe `PARTS_CHECK.csv`); **kein Teil ist "Standard Only"**. Alle haben Lager >= 862 (P2 am knappsten, L3 1,6k).
 12 Extended-Teile (je ca. 3 USD Einmalgebuehr): C107120 (C1), C17384 (R15), C53284030 (R2-R4), C98021 (L1/L2), C43183 (L3), C910822 (F1/F2), C92651 (OC1), C336082 (OC2),
-C371172 (U2), C441236 (P1), C32713270 (P2), C46550439 (C12). Preferred (keine Gebuehr): C1717 (C4), C22466362 (D1-D5), C20069155 (Q1). Rest Basic.
+C371172 (U2), C90074 (P1), C2883430 (P2), C46550439 (C12). Preferred (keine Gebuehr): C1717 (C4), C22466362 (D1-D5), C20069155 (Q1). Rest Basic.
 
 ### Geaenderte Werte (V1 -> jetzt)
 
@@ -51,7 +51,8 @@ C371172 (U2), C441236 (P1), C32713270 (P2), C46550439 (C12). Preferred (keine Ge
 | D7 | PMEG3020EGW | **B5819W (SL)** 1 A / 40 V | C8598 | PMEG3020EGW gibt es bei JLC nur als MSKSEMI-Kopie (Extended, 2,9k Lager, SOD-123FL); B5819W ist Basic, SOD-123 passt auf V1-Pads (V2-Teil) |
 | U1 | LM393 (Schaltplanwert LMV393IDR) | **LM393DR2G** | C7955 | Basic; entspricht `bom/BOM.csv`; LMV393IDR (C7984, Extended, nur 2,7-5,5 V) bleibt Alternative |
 | C12 | 2200u/25V THT E5-10,5 | **2200uF/25V Polymer-Al D10 x L17, P5,0** | C46550439 | Es gibt kein Standard-Elko 2200uF/25V mit 10 mm Durchmesser bei JLC (Standard: D13). Das Polymerteil passt in E5-10,5 (Pad +/-2,54 vs. Raster 5,0). Wave-Soldering-Teil, Hoehe 17 mm |
-| P1 | MSTBA2 (Phoenix) | **KF2EDGRC-5.08-2P** | C441236 | MSTBA2,5/2-G-5,08 ist nicht im JLC-Lager; 5,08-mm-Raster identisch, Gegenstecker/Flansch pruefen |
+| P1 | MSTBA2 (Phoenix) | **Phoenix 1757242 = MSTBA 2,5/2-G-5,08** (Original) | C90074 | JLC fuehrt das Original-V1-Teil (4,4k Lager, Economic, aktiv). Stifte 1,0 mm quadratisch -> 1,4-mm-Bohrung = Phoenix-Empfehlung = V1-Bohrung 1,397; Steckseite wie V1. Ersetzt KF2EDGRC-5.08-2P (C441236, EasyEDA-Bohrung 1,8 mm, Stiftmass nicht verifizierbar) |
+| P2 | CON-LSTB_04 | **Rundstift-Leiste 1x4, 2,54 mm, XKB X5511WV-04-C35D35-1000** | C2883430 | C32713270 hat Vierkantstifte 0,64 mm (Diagonale 0,9 mm) und passt nicht in die 0,8-mm-Bohrung. Das Eagle-Package zeigt 0,5-mm-Stifte (Layer 51) im Raster 2,54; Rundstift Ø0,5 passt in 0,8. Stiftdurchmesser aus Datenblatt nicht verifizierbar (Datenblatt-Hosts gesperrt), EasyEDA-Footprint empfiehlt 0,91 mm Bohrung (kleinster aller Rundstift-Typen). Stock 862 |
 
 Unveraendert zu V1 (Werte wie `bom/BOM.csv`): C1 68p, C2/C10 10u, C3 1n, C4 1n5, C6-C9/C13 100n, C11 22u, D1-D5 BAT42(W), D6 1N4148(W), F1/F2 Sicherung 0805,
 L1/L2 4R7 (LQH32PN4R7, V1-Pads 1,6 x 2,2 mm bei +/-1,4 mm decken die Anschluesse des 3225-Teils ab), L3 4R7 5x5 (siehe Hinweis), R1-R12, R15, R17, R2-R4 68R 2010, OC1 6N137, OC2 6N136, U2 JW5017S, LD1 rot, P2 4-pol 2,54.
@@ -61,9 +62,11 @@ L1/L2 4R7 (LQH32PN4R7, V1-Pads 1,6 x 2,2 mm bei +/-1,4 mm decken die Anschluesse
 
 Aus `CPL_CHECK.md` (Pad-Restfehler) und `FOOTPRINT_CHECK.md` des tscircuit-Ordners:
 - **R/C 0805, 1206, 2010, SOD-123, SOT-23, SOT-23-6, SOIC-8:** passen (Restfehler <= 0,2 mm).
-- **OC1/OC2 (V1: SO8-GW300):** V1 ist ein SMD-Gull-Wing-**DIP-8 mit 2,54-mm-Raster** (Reihenabstand 9,38 mm, Pad 1,0 x 1,27 mm). Gewaehlte Lite-On-Teile (SOP-8 2,54 mm, Reihenabstand 9,09 mm, Beinspitze aussen 10,3 mm) liegen auf den Pads, aber nur mit ca. 1 mm Auflage statt ca. 1,8 mm. Loetbar, aber kleine Lotflaeche (Schablone = Padgroesse). Kein SMD-DIP-Teil mit exakt 9,38 mm gesucht: Pin-1-Position und 2,54-mm-Raster stimmen.
-- **L3 (V1 INDUCTOR_0520: Pads 2 x 2,5 mm bei +/-2,5 mm):** SWPA5020S4R7MT hat Anschluesse bei +/-2,0 mm (2,1 x 4,2 mm). Ueberlappung nur ca. 1,5 mm in x, 2,5 mm in y: schwaecher als vorgesehen, Loetstellen in der JLC-DFM/Bestueckungsvorschau ansehen. Alternative bei Problemen: L3 als DNP und von Hand loeten oder anderes 5020-Teil mit weiter aussenliegenden Anschluessen.
-- **P1 / P2 (THT):** V1-Bohrungen P1 1,397 mm, P2 0,8 mm; EasyEDA-Footprints der Teile verlangen **1,8 mm (P1)** bzw. **1,1 mm (P2)**. Die Stifte des Klemmenteils (P1) bzw. Quadratstifte 0,64 mm (Diagonale ca. 0,9 mm, P2) passen daher moeglicherweise nicht in die V1-Bohrungen. **Vor der Bestellung am Datenblatt/Muster pruefen**; falls nicht passend P1/P2 aus BOM + CPL streichen (DNP) und von Hand bestuecken (Pad-Geometrie muesste dann ohnehin zum vorhandenen Stecker passen).
+- **OC1/OC2 (V1: SO8-GW300):** V1 ist ein SMD-Gull-Wing-**DIP-8 mit 2,54-mm-Raster** (Reihenabstand 9,38 mm, Pad 1,0 x 1,27 mm). Gewaehlte Lite-On-Teile (SOP-8 2,54 mm, Reihenabstand 9,09 mm, Beinspitze aussen 10,3 mm) liegen auf den Pads, aber nur mit ca. 1 mm Auflage statt ca. 1,8 mm. Loetbar, aber kleine Lotflaeche (Schablone = Padgroesse). Bewertung: Fuss (ca. 1 mm) liegt komplett auf dem Pad (Pad 4,19..5,19 mm, Beinspitze 5,15 mm), kaum Spitzen-Hohlkehle; reflowtauglich, aber DFM/Reflow-Ergebnis in JLC-Preview pruefen (Stage 2 Rework moeglich). Kein SMD-DIP-Teil mit exakt 9,38 mm gesucht: Pin-1-Position und 2,54-mm-Raster stimmen.
+- **L3 (V1 INDUCTOR_0520: Pads 2 x 2,5 mm bei +/-2,5 mm):** SWPA5020S4R7MT hat Anschluesse bei +/-2,0 mm (2,1 x 4,2 mm). Ueberlappung nur ca. 1,5 mm in x, 2,5 mm in y: schwaecher als vorgesehen, Loetstellen in der JLC-DFM/Bestueckungsvorschau ansehen. Bewertung 2026-11-29: alle 5x5-Alternativen (CR5040, FNR5040, GXNR5020 ...) haben denselben 5,0-mm-Koerper, die Anschluesse liegen bei +/-1,1..2,5 mm; Land +/-1,5..3,5 mm -> ca. 1,0 mm Auflage plus 1,0 mm Aussen-Hohlkehle, Paste 2 x 2,5 mm. Fuer Reflow loetbar (Selbstzentrierung), kein besser passendes 5x5-Teil -> **C43183 bleibt**, DFM in JLC-Preview. Alternative bei Problemen: L3 als DNP und von Hand loeten oder anderes 5020-Teil mit weiter aussenliegenden Anschluessen.
+- **P1 (THT):** C90074 ist das Original-Phoenix-Teil (EasyEDA-Bohrung 1,5 mm, V1 1,397 mm = Phoenix-Empfehlung 1,4 mm fuer 1,0-mm-Vierkantstifte). Pads und Reihenversatz stimmen (Pad-Restfehler 0,000 mm), Koerper liegt wie im Eagle-Package auf der -y-Seite (Steckseite zur Platinenkante).
+- **P2 (THT):** C2883430 Rundstift (siehe Tabelle); Restfehler 0,000 mm. Rest-Risiko: Stiftdurchmesser nicht per Datenblatt verifiziert -> in JLC-Preview/DFM keine Bohrungswarnung erwartet; im Zweifel P2 DNP und Reichelt/Mouser-Rundstiftleiste (Ø0,5) von Hand.
+- **C12:** Anschlussdraht Ø0,6 mm im 1,016-mm-Loch, Raster 5,0 vs Pad 5,08 (+/-0,04 mm) unkritisch; Hoehe 17 mm; ESR 16 mOhm, Ripple 4,7 A bei 100 kHz (Last nur ca. 1 A) ok; 25 V am 24-V-Bus nur geringe Spannungsreserve.
 
 ## Bekannte V1-Punkte (nur Hinweise, aus `tscircuit/docs/netlist_v1.md` und den Reviews)
 
@@ -75,7 +78,7 @@ Aus `CPL_CHECK.md` (Pad-Restfehler) und `FOOTPRINT_CHECK.md` des tscircuit-Ordne
 - LD1-LD3 (0805) und Dioden haben im JLC-Katalog je nach Hersteller unterschiedliche Polaritaetsmarkierungen: in der JLC-Vorschau pruefen (siehe `FAB_CHECKLIST.md`).
 
 ## Offene Punkte
-1. P1/P2-Bohrungen gegen die echten Stifte pruefen (s. o.), ggf. DNP.
+1. P2-Stiftdurchmesser (Ø0,5 erwartet) am Datenblatt/Muster bestaetigen; P1 ist V1-Original. Details: `ORDER_JLC_FULL.md`.
 2. Randabstand: 11 Bauteile (u. a. R7, D2, LD1-LD3) liegen mit der Pad-Kante < 2,5 mm vom Platinenrand (JLC-Hinweis "Bauteilkoerper >= 2,5 mm"). Die JLC-DFM entscheidet (Prozessrand / Rueckfrage).
 3. Rotationen/Polaritaet in der JLC-Vorschau bestaetigen (CPL-Drehrichtung CCW ist Annahme wie im V2-Projekt; nicht gegen JLC getestet).
 4. Lager/Klasse (Basic/Extended) bei der Bestellung neu pruefen; Stand 2026-11-28.

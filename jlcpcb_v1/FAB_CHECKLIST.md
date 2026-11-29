@@ -21,7 +21,7 @@ Stand 2026-11-28. Dateien: siehe `README.md`. Alles in diesem Ordner wird von `m
 | Anzahl bestueckter Platinen | wie PCB-Menge |
 | BOM / CPL | `EMSinterface_V1.0-BOM_JLCPCB.csv`, `EMSinterface_V1.0-CPL_JLCPCB.csv` |
 | Teile-Schritt | alle 36 Zeilen muessen "matched" sein; nichts als "Standard Only" markiert (alle 36 sind "Economic and Standard") |
-| Extended-Teile | 12 (je ca. 3 USD): C107120, C17384, C53284030, C98021, C43183, C910822, C92651, C336082, C371172, C441236, C32713270, C46550439. Preferred-Extended (gratis): C1717, C22466362, C20069155 |
+| Extended-Teile | 12 (je ca. 3 USD): C107120, C17384, C53284030, C98021, C43183, C910822, C92651, C336082, C371172, C90074, C2883430, C46550439. Preferred-Extended (gratis): C1717, C22466362, C20069155 |
 | Gegenstecker P1 / Teile ausserhalb der BOM | P1-Gegenstecker (5,08-mm-Stecker) separat; nicht in BOM |
 | THT-Teile | C12, P1, P2: "Wave Soldering"-Teile, in Economic erlaubt (laut JLC-FAQ); falls im Order-Schritt abgelehnt: Teile aus BOM+CPL streichen und von Hand bestuecken |
 | Fiducials/Schienen | bei Economic nicht noetig (JLC ergaenzt Werkzeuglöcher ggf. selbst) |
@@ -50,6 +50,6 @@ Stand 2026-11-28. Dateien: siehe `README.md`. Alles in diesem Ordner wird von `m
   - U1 LM393: Pin 1 (Punkt/Kerbe) am Eagle-Pad 1 (V1: links unten bei Rotation 0, U1 ist 270 Grad gedreht).
   - U2 JW5017S (SOT-23-6): Pin 1 = BST. OC1/OC2: Pin 1 auf Pad 1 (V1: Pad 1 oben links bei Rotation 0, OC2 ist 180 Grad gedreht).
 - **Lotfuss:** OC1/OC2 und L3 (Pads kleiner/kuerzer als EasyEDA) in der DFM-Ansicht kontrollieren.
-- **P1/P2:** Bohrungen 1,397 mm / 0,8 mm gegen die tatsaechlichen Stifte; ggf. Teile streichen und von Hand loeten.
+- **P1/P2:** P1 = Phoenix-Original (Steckseite zur linken Platinenkante), P2 = Rundstift Ø0,5; keine Bohrungswarnung erwartet. Gesamtliste: `ORDER_JLC_FULL.md`.
 - **Bohrungen:** 3,0-mm-Montagebohrungen als NPTH.
 - **Bestellung:** Teilestatus/Preis neu ansehen (Basic vs. Extended kann sich aendern), Lager >= Menge * Bauteile pro Platine.

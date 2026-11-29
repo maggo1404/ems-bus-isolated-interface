@@ -39,8 +39,8 @@ Annahme `Mid = EasyEDA-Ursprung` (so platziert JLCPCB). 'dC' = Abstand EasyEDA-U
 | LD3 | C2296 | CHIP-LED0805 | 0 | 90 | **270** | 66.428 | 31.052 | 0.00 | 0.000 | 0.000 | EDA 1(+)->Eagle A; EDA 2(-)->Eagle C | Pad-Nummern-Abgleich mit Polaritaets-Mapping |
 | OC1 | C92651 | SO8-GW300 | 0 | 90 | **270** | 58.491 | 23.114 | 0.00 | 0.193 | 0.193 | Pin 1 = 1 | Pad-Nummern-Abgleich |
 | OC2 | C336082 | SO8-GW300 | 180 | 90 | **90** | 58.491 | 10.414 | 0.00 | 0.193 | 0.193 | Pin 1 = NC | Pad-Nummern-Abgleich |
-| P1 | C441236 | MSTBA2 | 270 | 0 | **270** | 10.363 | 17.091 | 0.00 | 0.000 | 0.000 | - | Pad-Nummern-Abgleich |
-| P2 | C32713270 | CON-LSTB_04 | 90 | 0 | **90** | 72.461 | 17.082 | 0.00 | 0.000 | 0.000 | Pin 1 = 1 | Pad-Nummern-Abgleich |
+| P1 | C90074 | MSTBA2 | 270 | 0 | **270** | 10.363 | 17.091 | 0.00 | 0.000 | 0.000 | - | Pad-Nummern-Abgleich |
+| P2 | C2883430 | CON-LSTB_04 | 90 | 0 | **90** | 72.461 | 17.082 | 0.00 | 0.000 | 0.000 | Pin 1 = 1 | Pad-Nummern-Abgleich |
 | Q1 | C20069155 | SOT23 | 90 | 90 | **0** | 49.157 | 17.104 | 0.33 | 0.146 | 0.146 | Pin 1 = B | Pad-Nummern-Abgleich |
 | R1 | C17414 | R0805 | 0 | 0 | **0** | 28.963 | 13.589 | 0.00 | 0.050 | 0.050 | - | geometrischer Pad-Abgleich (2-Pad, polaritaetsfrei) |
 | R2 | C53284030 | R2010 | 90 | 0 | **90** | 28.011 | 19.304 | 0.00 | - | - | - | kein EasyEDA-Footprint abrufbar (404): symmetrisches 2010-Chip-Bauteil, theta=0 angenommen |
