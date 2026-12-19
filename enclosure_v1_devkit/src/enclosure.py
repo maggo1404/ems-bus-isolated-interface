@@ -5,6 +5,9 @@ Parts: tub (bottom, printed floor down), lid (printed outer face down), light pi
 Check: cad model dfm "$ID" --process printing --technology fdm --material pla --nozzle 0.4
 """
 
+import json
+from pathlib import Path
+
 import build123d as bd
 from bd_materials import plastics
 from bd_materials.processes import fdm
@@ -26,6 +29,9 @@ P2_SPACE = model.param("p2_dupont_space", 17.0, min=10, max=30, unit="mm")   # p
 PILOT = model.param("screw_pilot", 2.5, min=2.0, max=4.2, unit="mm")         # M3 self-tapping; 4.0 for heat-set inserts
 LID_CLR = model.param("lid_lip_clearance", 0.25, min=0.1, max=0.6, unit="mm")
 USB_PORTS = model.param("usb_ports", 0, min=0, max=2)                         # 0 = both sockets, 1 = native USB only, 2 = UART only
+LED_WINDOWS = model.param("led_windows", 0, min=0, max=1)                     # 1 = light pipes for PWR/TX/RX through the lid
+LOGO = model.param("logo", 1, min=0, max=1)                                   # black swan engraving on the lid
+LOGO_XY = (81.0, 46.0)                                                         # centre on the lid (28 mm logo)
 USB_W = model.param("usb_cutout_width", 11.4, min=9.5, max=12.4, unit="mm")  # sockets 13.4 mm apart: web = 13.4 - width
 
 # ---------------------------------------------------------------- layout (derived, mm)
@@ -142,30 +148,47 @@ def lid_body(labels=True):
     # hold-down: finger on the module shield (not the antenna), bar on both USB-C shells
     adds.append(cyl(*MODULE_XY, DK_Z1 + DK_MOD_H + 0.3, z0 + 0.5, 6.0))
     adds.append(box(X_IN0 + c + 0.6, DK_X0 + 4.5, DK_Y0 + 2.0, DK_Y1 - 2.0, DK_Z1 + DK_USB_H + 0.3, z0 + 0.5))
-    # light-pipe guide tubes
+    # light-pipe guide tubes (only with led_windows = 1)
     tube_z = V1_Z1 + LED_H + 3.0
-    for x, y in LEDS.values():
-        adds.append(cyl(x, y, tube_z, z0 + 0.5, 5.2))
-    (xa, ya), (xb, yb) = LEDS["TX"], LEDS["RX"]           # 5.4 mm apart: join the two tubes
-    adds.append(box(xa, xb, ya - 2.0, ya + 2.0, tube_z, z0 + 0.5))
+    if LED_WINDOWS:
+        for x, y in LEDS.values():
+            adds.append(cyl(x, y, tube_z, z0 + 0.5, 5.2))
+        (xa, ya), (xb, yb) = LEDS["TX"], LEDS["RX"]       # 5.4 mm apart: join the two tubes
+        adds.append(box(xa, xb, ya - 2.0, ya + 2.0, tube_z, z0 + 0.5))
     lid = plate + adds
 
     cuts = []
-    for x, y in LEDS.values():
+    for x, y in (LEDS.values() if LED_WINDOWS else ()):
         cuts.append(cyl(x, y, V1_Z1, z1 + 1, PIPE_D + 0.25))
         cuts.append(cyl(x, y, z1 - PIPE_FLANGE[1], z1 + 1, PIPE_FLANGE[0] + 0.25))
     cuts += [cyl(x, y, z0 - 1, z1 + 1, 3.4) for x, y in BOSSES]
     # engraving 0.6 mm (reads from outside); where strokes cross, the material between them is
     # always thin: cosmetic, the slicer prints it as single lines
-    texts = {"PWR": (37.0, 30.8, 5.0), "TX": (54.61, 23.6, 5.0), "RX": (68.0, 30.8, 5.0),
-             "EMS": (2.0, P1_Y, 5.0), "EMS-ESP32": (44.0, 3.0, 6.0)}
+    texts = {"EMS": (2.0, P1_Y, 5.0), "EMS-ESP32": (44.0, 3.0, 6.0)}
+    if LED_WINDOWS:
+        texts.update({"PWR": (37.0, 30.8, 5.0), "TX": (54.61, 23.6, 5.0), "RX": (68.0, 30.8, 5.0)})
     texts.update({name.upper(): (2.5, y, 5.0) for name, y in USB_YS.items()})
     for text, (x, y, size) in (texts.items() if labels else ()):
         glyphs = bd.Text(text, font_size=size)
         cuts.append(bd.Pos(x, y, z1 - 0.6) * bd.extrude(glyphs, 1.0))
+    if labels and LOGO:
+        for face in logo_faces():
+            cuts.append(bd.Pos(LOGO_XY[0], LOGO_XY[1], z1 - 0.6) * bd.extrude(face, 1.0, dir=(0, 0, 1)))
     lid = lid - cuts
     lid.label = "lid"
     return pla(lid)
+
+
+def logo_faces():
+    """Black swan (assets/blackswan_lid.json, made by tools/vectorize_logo.py) as faces at z = 0."""
+    data = json.loads((Path(__file__).resolve().parent.parent / "assets/blackswan_lid.json").read_text())
+    faces = []
+    for shape in data["shapes"]:
+        face = bd.Polygon(*[tuple(p) for p in shape["outer"]], align=None)
+        for hole in shape["holes"]:
+            face = face - bd.Polygon(*[tuple(p) for p in hole], align=None)
+        faces.append(face)
+    return faces
 
 
 def light_pipe_body():

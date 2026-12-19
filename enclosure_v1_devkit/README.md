@@ -7,11 +7,12 @@ mit vier Dupont-Leitungen verbunden. Modelliert mit [text-to-cad](https://github
 
 Getroffene Entscheidungen: V1.0 + DevKit · nebeneinander, Kabel · interne PCB-Antenne · 3D-Druck in **PLA** ·
 **beide USB-C-Ports** (nativ „USB“ und „UART“) nach außen · Dupont-Stecker **von unten** am DevKit (Stiftleisten wie geliefert) ·
-**C12 stehend** · **Wandlaschen**.
+**C12 stehend** · **Wandlaschen** · Logo (Black Swan) auf dem Deckel · keine LED-Fenster im Deckel.
 
 ![geschlossen](img/closed_iso.png)
 ![Anschlussseite: UART, USB, EMS-Stecker](img/ports_left.png)
 ![offen, Draufsicht](img/open_top.png)
+![Deckel von oben: Beschriftung und Logo](img/lid_top.png)
 
 ## Maße
 
@@ -26,15 +27,16 @@ Getroffene Entscheidungen: V1.0 + DevKit · nebeneinander, Kabel · interne PCB-
 | Datei | Inhalt |
 |---|---|
 | `STL/tub.stl`, `3MF/tub.3mf` | Wanne, Druckausrichtung (Boden auf dem Bett) |
-| `STL/lid.stl`, `3MF/lid.3mf` | Deckel mit Gravur, **Außenseite auf dem Bett** |
+| `STL/lid.stl`, `3MF/lid.3mf` | Deckel mit Gravur (Beschriftung + Logo), **Außenseite auf dem Bett** |
 | `STL/lid_plain.stl`, `3MF/lid_plain.3mf` | Deckel ohne Gravur (bestand die Druckprüfung ohne Befund) |
-| `STL/light_pipes.stl`, `3MF/light_pipes.3mf` | 3 Lichtleiter Ø3 × 29,5 mm mit Kragen (Kragen auf dem Bett) |
-| `STEP/*.step` | Wanne, Deckel, Lichtleiter und `assembly.step` (Einbaulage mit Platzhaltern für Platine, DevKit, Stecker, Dupont) |
+| `STEP/*.step` | Wanne, Deckel und `assembly.step` (Einbaulage mit Platzhaltern für Platine, DevKit, Stecker, Dupont) |
 | `src/spec.py` | Maße der Platinen und Bauteile (Quellen im Kopf) |
 | `src/enclosure.py` | Gehäuse, alle einstellbaren Parameter oben (`model.param`) |
 | `src/assembly.py` | Baugruppe mit Platzhaltern für die Prüfungen |
 | `src/exports.py` | schreibt STEP/STL/3MF neu |
 | `checks/clearance.py`, `checks/results.txt` | Abstandsprüfung und letztes Prüfprotokoll |
+| `assets/blackswan.jpeg`, `assets/blackswan_lid.json` | Logo-Vorlage und daraus erzeugte Konturen (mm) für die Deckelgravur |
+| `tools/vectorize_logo.py` | erzeugt `blackswan_lid.json` aus dem Bild (OpenCV); Vorschau in `img/logo_vectorised.png` |
 
 Neu erzeugen: `uv tool install cad`, dann im Ordner `enclosure_v1_devkit/`: `cad server start`, `cad run src/exports.py`.
 Telemetrie von `cad` abschalten: `cad telemetry off` (oder `DO_NOT_TRACK=1`).
@@ -42,13 +44,15 @@ Telemetrie von `cad` abschalten: `cad telemetry off` (oder `DO_NOT_TRACK=1`).
 Parameter (in `src/enclosure.py` ändern und neu exportieren): `wall`, `floor`, `lid_thickness`, `v1_post_height`,
 `devkit_height` (22,5: Dupont von unten), `p2_dupont_space`, `screw_pilot` (2,5 für M3 selbstschneidend in PLA, 4,0 für
 Gewindeeinsätze), `lid_lip_clearance`, `usb_ports` (0 = beide Buchsen, 1 = nur nativer USB-Port, 2 = nur UART),
-`usb_cutout_width` (11,4 mm; die Buchsen liegen 13,4 mm auseinander, der Steg dazwischen ist 13,4 − Breite).
+`usb_cutout_width` (11,4 mm; die Buchsen liegen 13,4 mm auseinander, der Steg dazwischen ist 13,4 − Breite),
+`logo` (1 = Logo gravieren, 0 = ohne), `led_windows` (0 = geschlossener Deckel; 1 = alte Variante mit Lichtleitern
+für PWR/TX/RX, dann werden auch `light_pipes.*` wieder exportiert).
 
 ## Teileliste
 
 | Menge | Teil |
 |---|---|
-| 1 | Wanne, 1 Deckel (PLA), 3 Lichtleiter (transparentes PLA) **oder** 3 × Acrylstab Ø3 mm, 29,5 mm lang |
+| 1 | Wanne, 1 Deckel (PLA) |
 | 4 | M3 × 6 Linsen-/Zylinderkopfschrauben für die V1-Platine (selbstschneidend in Ø2,5-Kernloch) |
 | 4 | M3 × 12 für den Deckel (Kernloch Ø2,5, 10 mm tief in den Eckdomen) |
 | 4 | Schrauben für die Wandlaschen (Loch Ø4,5) |
@@ -71,7 +75,8 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 
 - PLA, Düse 0,4, Schicht 0,2 mm, 3 Wandlinien, 20 % Infill, **keine Stützen**. Die Ausschnitte für P1 und USB haben 45°-Dächer.
 - Deckel mit der Außenseite nach unten drucken. Die Gravur (0,6 mm tief) liegt dann auf dem Bett.
-- Lichtleiter: transparentes PLA, 100 % Infill, 0,12 mm Schicht, stehend. Klarer wird es mit Ø3-Acrylstab.
+- Logo: 28 mm breit, oben rechts auf dem Deckel. Die feinsten Linien sind für eine 0,4-mm-Düse grenzwertig; der Slicer lässt einzelne Leiterbahn-Enden weg oder füllt sie zu. Für mehr Detail eine 0,25-mm-Düse nehmen oder `SIZE_MM` in `tools/vectorize_logo.py` erhöhen.
+- Der Deckel ist geschlossen: Die LEDs PWR/TX/RX der V1-Platine sind von außen nicht sichtbar.
 - PLA wird ab ca. 55 °C weich: im Heizungsraum unkritisch, aber nicht direkt an heiße Kesselteile montieren.
 
 ## Aufbau
@@ -79,7 +84,7 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 1. Dupont-Leitungen an P2 (V1) und an die vier DevKit-Pins (von unten) stecken.
 2. DevKit mit dem USB-Ende an die linke Wand in den Schacht zwischen Trennwand und Rückwand einsetzen. Es liegt auf 4 Stützen, das Antennenende auf 2 Anschlägen hinter den Stiftleisten.
 3. V1-Platine auf die 4 Pfosten legen und mit 4 × M3 × 6 verschrauben. Leitungen um das Trennwand-Ende (rechts) führen.
-4. Lichtleiter von oben in den Deckel stecken (der Kragen liegt bündig), Deckel aufsetzen und mit 4 × M3 × 12 verschrauben. Ein Finger drückt auf das Modul-Schirmblech, ein Steg auf die USB-Buchsen (je 0,3 mm Luft).
+4. Deckel aufsetzen und mit 4 × M3 × 12 verschrauben. Ein Finger drückt auf das Modul-Schirmblech, ein Steg auf die USB-Buchsen (je 0,3 mm Luft).
 5. P1-Stecker von außen durch das Fenster stecken. USB-C am nativen Port (Betrieb, Gravur „USB“) oder am UART-Port (serielles Log/Flashen, Gravur „UART“).
 
 ## Isolation und Antenne
@@ -92,11 +97,10 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 | Prüfung | Ergebnis |
 |---|---|
 | Druckbarkeit Wanne (FDM, PLA, 0,4 mm) | OK, dünnste Wand 1,0 mm, 0 mm² Überhang, keine Stützen |
-| Druckbarkeit Deckel ohne Gravur | OK, dünnste Wand 0,975 mm |
-| Druckbarkeit Deckel mit Gravur | **48 Befunde, alle in der Gravur**: Wo sich Buchstabenstriche kreuzen, wird das Material dazwischen beliebig dünn. Das ist rein kosmetisch; wer es sauber will, nimmt `lid_plain`. |
-| Druckbarkeit Lichtleiter | OK |
+| Druckbarkeit Deckel ohne Gravur | OK, dünnste Wand 1,2 mm, keine Stützen |
+| Druckbarkeit Deckel mit Gravur | **126 Befunde, alle in den obersten 0,6 mm (Gravur)**: feine Linien des Logos (bis 0,2 mm) und Stellen, an denen sich Buchstabenstriche treffen. Das ist rein kosmetisch und betrifft nicht die Festigkeit. Die längste Brücke ist 7 mm über der Wasserfläche des Logos. Wer es sauber will, nimmt `lid_plain`. |
 | Kollision Baugruppe | OK, keine Überschneidung (nur Dupont auf Stift als Passung erklärt) |
-| Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,27 mm (Dupont ↔ Rückwand), 0,3 mm (Deckel ↔ Modul/USB, Lichtleiter ↔ LED), 0,52 mm (C12 ↔ Trennwand) |
+| Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,27 mm (Dupont ↔ Rückwand), 0,3 mm (Deckel ↔ Modul/USB), 0,52 mm (C12 ↔ Trennwand) |
 
 Die Regeln sind allgemeine Druckregeln (text-to-cad), keine Vorgaben eines bestimmten Druckers.
 Nicht geprüft: Toleranzen deines Druckers, die Schraubfestigkeit in PLA und die echten Bauteile. Die Platinen
