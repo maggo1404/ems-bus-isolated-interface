@@ -31,7 +31,7 @@ LID_CLR = model.param("lid_lip_clearance", 0.25, min=0.1, max=0.6, unit="mm")
 USB_PORTS = model.param("usb_ports", 0, min=0, max=2)                         # 0 = both sockets, 1 = native USB only, 2 = UART only
 LED_WINDOWS = model.param("led_windows", 0, min=0, max=1)                     # 1 = light pipes for PWR/TX/RX through the lid
 LOGO = model.param("logo", 1, min=0, max=1)                                   # black swan engraving on the lid
-LOGO_XY = (81.0, 46.0)                                                         # centre on the lid (28 mm logo)
+LOGO_XY = (44.0, 35.0)                                                         # centre on the lid (50 mm logo, above the title)
 USB_W = model.param("usb_cutout_width", 11.4, min=9.5, max=12.4, unit="mm")  # sockets 13.4 mm apart: web = 13.4 - width
 
 # ---------------------------------------------------------------- layout (derived, mm)

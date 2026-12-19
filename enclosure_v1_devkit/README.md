@@ -75,7 +75,7 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 
 - PLA, Düse 0,4, Schicht 0,2 mm, 3 Wandlinien, 20 % Infill, **keine Stützen**. Die Ausschnitte für P1 und USB haben 45°-Dächer.
 - Deckel mit der Außenseite nach unten drucken. Die Gravur (0,6 mm tief) liegt dann auf dem Bett.
-- Logo: 28 mm breit, oben rechts auf dem Deckel. Die feinsten Linien sind für eine 0,4-mm-Düse grenzwertig; der Slicer lässt einzelne Leiterbahn-Enden weg oder füllt sie zu. Für mehr Detail eine 0,25-mm-Düse nehmen oder `SIZE_MM` in `tools/vectorize_logo.py` erhöhen.
+- Logo: 50 mm breit, mittig über dem Schriftzug „EMS-ESP32“ (Mitte x = 44, y = 35, `LOGO_XY`). Die Linien sind mindestens rund 0,75 mm breit und damit mit einer 0,4-mm-Düse druckbar; nur wenige Engstellen (bis 0,38 mm) füllt der Slicer zu. Die Wasserfläche wird mit bis zu 10,5 mm Brückenlänge überbrückt: **keine Stützen** einschalten. Andere Größe: `python3 tools/vectorize_logo.py <mm>`, dann `LOGO_XY` anpassen und neu exportieren.
 - Der Deckel ist geschlossen: Die LEDs PWR/TX/RX der V1-Platine sind von außen nicht sichtbar.
 - PLA wird ab ca. 55 °C weich: im Heizungsraum unkritisch, aber nicht direkt an heiße Kesselteile montieren.
 
@@ -98,7 +98,7 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 |---|---|
 | Druckbarkeit Wanne (FDM, PLA, 0,4 mm) | OK, dünnste Wand 1,0 mm, 0 mm² Überhang, keine Stützen |
 | Druckbarkeit Deckel ohne Gravur | OK, dünnste Wand 1,2 mm, keine Stützen |
-| Druckbarkeit Deckel mit Gravur | **126 Befunde, alle in den obersten 0,6 mm (Gravur)**: feine Linien des Logos (bis 0,2 mm) und Stellen, an denen sich Buchstabenstriche treffen. Das ist rein kosmetisch und betrifft nicht die Festigkeit. Die längste Brücke ist 7 mm über der Wasserfläche des Logos. Wer es sauber will, nimmt `lid_plain`. |
+| Druckbarkeit Deckel mit Gravur | **104 Befunde, alle in den obersten 0,6 mm (Gravur)**: Engstellen im Logo (bis 0,38 mm) und Stellen, an denen sich Buchstabenstriche treffen. Das ist rein kosmetisch und betrifft nicht die Festigkeit. Die längste Brücke ist 10,5 mm über der Wasserfläche des Logos. Wer es sauber will, nimmt `lid_plain`. |
 | Kollision Baugruppe | OK, keine Überschneidung (nur Dupont auf Stift als Passung erklärt) |
 | Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,27 mm (Dupont ↔ Rückwand), 0,3 mm (Deckel ↔ Modul/USB), 0,52 mm (C12 ↔ Trennwand) |
 

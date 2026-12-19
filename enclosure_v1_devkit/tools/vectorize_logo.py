@@ -1,7 +1,7 @@
 """Vectorise assets/blackswan.jpeg into polygons (mm) for the lid engraving.
 
 Black = engraved. White gaps narrower than MIN_FEATURE_MM are closed (they would not print);
-black strokes are kept as drawn (about 0.4 mm at 28 mm), only needle tips are rounded. Output: assets/blackswan_lid.json, list of {"outer": [[x, y], ...],
+black strokes are kept as drawn (about 0.75 mm at 50 mm), only needle tips are rounded. Output: assets/blackswan_lid.json, list of {"outer": [[x, y], ...],
 "holes": [[[x, y], ...], ...]}, centred on (0, 0), Y up, content width = SIZE_MM.
 
 Run (needs opencv-python-headless, numpy): python3 tools/vectorize_logo.py [size_mm]
@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-SIZE_MM = float(sys.argv[1]) if len(sys.argv) > 1 else 28.0
+SIZE_MM = float(sys.argv[1]) if len(sys.argv) > 1 else 50.0
 MIN_FEATURE_MM = 0.5          # thinnest stroke and narrowest gap aimed for
 
 img = cv2.imread(str(ROOT / "assets/blackswan.jpeg"), cv2.IMREAD_GRAYSCALE)
@@ -30,7 +30,7 @@ def disk(d):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
 
 
-# 1) the strokes stay as drawn (circuit lines about 9-10 px = 0.4 mm at 28 mm): thickening them
+# 1) the strokes stay as drawn (circuit lines about 9-10 px = 0.75 mm at 50 mm): thickening them
 #    merges the swan into the water. Only needle tips are rounded (opening, 7 px).
 dist = cv2.distanceTransform(black, cv2.DIST_L2, 5)
 ridge = (dist >= cv2.dilate(dist, np.ones((3, 3), np.uint8))) & (dist > 1.5)
