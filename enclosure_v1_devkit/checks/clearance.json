@@ -1,0 +1,282 @@
+[
+ {
+  "mm": 0.0,
+  "enclosure": "tub",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 0.0,
+  "enclosure": "tub",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 0.2,
+  "enclosure": "tub",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 0.2,
+  "enclosure": "tub",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 0.37,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 0.523,
+  "enclosure": "tub",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 0.8,
+  "enclosure": "tub",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 0.8,
+  "enclosure": "tub",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 0.989,
+  "enclosure": "tub",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 1.17,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 1.17,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 1.2,
+  "enclosure": "lid",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 1.2,
+  "enclosure": "tub",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 1.6,
+  "enclosure": "tub",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 1.708,
+  "enclosure": "tub",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part16"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part17"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part18"
+ },
+ {
+  "mm": 2.798,
+  "enclosure": "tub",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 2.798,
+  "enclosure": "tub",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 3.4,
+  "enclosure": "lid",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 4.107,
+  "enclosure": "tub",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 5.45,
+  "enclosure": "tub",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 5.488,
+  "enclosure": "lid",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 5.488,
+  "enclosure": "lid",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 5.86,
+  "enclosure": "tub",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 6.252,
+  "enclosure": "tub",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 6.315,
+  "enclosure": "tub",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 6.354,
+  "enclosure": "tub",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 8.059,
+  "enclosure": "lid",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 8.059,
+  "enclosure": "lid",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 10.383,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 11.0,
+  "enclosure": "lid",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 11.8,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 11.8,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 12.914,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 13.2,
+  "enclosure": "lid",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 21.654,
+  "enclosure": "lid",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 21.668,
+  "enclosure": "lid",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 23.705,
+  "enclosure": "lid",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 24.2,
+  "enclosure": "lid",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 24.258,
+  "enclosure": "lid",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 24.757,
+  "enclosure": "lid",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 25.05,
+  "enclosure": "lid",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 25.92,
+  "enclosure": "lid",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 26.251,
+  "enclosure": "lid",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 27.4,
+  "enclosure": "lid",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 27.959,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part17"
+ },
+ {
+  "mm": 27.965,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part16"
+ },
+ {
+  "mm": 28.923,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part18"
+ }
+]

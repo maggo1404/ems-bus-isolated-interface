@@ -1,0 +1,30 @@
+== dfm tub (fdm, PLA, 0.4 nozzle, 220x220x250)
+OK tub: printing fdm: 50807.6 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 1, p05 1.6, median 2 mm; support ~0 mm3
+== dfm lid_print_plain (fdm, PLA, 0.4 nozzle, 220x220x250)
+OK lid_print_plain: printing fdm: 19134.9 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 1.2, p05 1.2, median 2.4 mm; support ~0 mm3
+== dfm lid_print (fdm, PLA, 0.4 nozzle, 220x220x250)
+FAILED lid_print: 104 error(s), 323 warning(s); printing fdm: 18419.5 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 0.3776, p05 0.7553, median 2.3 mm; support ~710.78 mm3; failed: printing.wall_supported x53, printing.wall_unsupported x51; not checked: measurement_failed x1
+   (lid_print: every finding lies in the 0.6 mm engraving -- text and logo -- none in the functional geometry; lid_print_plain has no engraving)
+== interference assembly (Dupont-on-pin pairs declared as fits)
+OK assembly: no two parts share volume (30 parts at 1 pose, the boxes of 59 pairs met: 1 apart, 56 kept, 1 measured, in 4.93 s)
+== clearance (enclosure part to stand-in, smallest 20; 0.000 = board resting on its posts)
+  0.000  tub                      devkit/dk_pcb
+  0.000  tub                      v1_board/v1_pcb
+  0.200  tub                      devkit/dk_header_0
+  0.200  tub                      devkit/dk_header_1
+  0.270  tub                      devkit/dk_dupont_3v3
+  0.270  tub                      devkit/dk_dupont_gpio17
+  0.270  tub                      devkit/dk_dupont_gpio5
+  0.300  lid                      devkit/dk_module
+  0.300  lid                      devkit/dk_usb_uart
+  0.300  lid                      devkit/dk_usb_usb
+  0.370  tub                      devkit/dk_dupont_gnd
+  0.523  tub                      v1_board/c12
+  0.800  tub                      devkit/dk_pins_0
+  0.800  tub                      devkit/dk_pins_1
+  0.989  tub                      v1_board/p1_header
+  1.170  tub                      devkit/dk_usb_uart
+  1.170  tub                      devkit/dk_usb_usb
+  1.200  lid                      v1_board/c12
+  1.200  tub                      v1_board/p1_plug
+  1.600  tub                      devkit/dk_module
