@@ -1,0 +1,31 @@
+== dfm tub (fdm, PLA, 0.4 nozzle, 220x220x250)
+OK tub: printing fdm: 50587.4 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 1, p05 1.6, median 2 mm; support ~0 mm3
+== dfm lid_print_plain (fdm, PLA, 0.4 nozzle, 220x220x250)
+OK lid_print_plain: printing fdm: 20054.1 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 0.975, p05 0.975, median 2.4 mm; support ~17.47 mm3
+== dfm lid_print (fdm, PLA, 0.4 nozzle, 220x220x250)
+FAILED lid_print: 45 error(s), 261 warning(s); printing fdm: 19990 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 0.205, p05 0.8977, median 2.4 mm; support ~82.89 mm3; failed: printing.wall_supported x40, printing.wall_unsupported x5
+== dfm light_pipes (fdm, PLA, 0.4 nozzle, 220x220x250)
+OK light_pipes: printing fdm: 642.063 mm3, 3 body(ies); overhangs under 45 deg 0 mm2; walls min 1, p05 1, median 3 mm; support ~0 mm3
+== interference assembly (Dupont-on-pin pairs declared as fits)
+OK assembly: no two parts share volume (33 parts at 1 pose, the boxes of 81 pairs met: 27 apart, 48 kept, 5 measured, in 2.88 s)
+== clearance (enclosure part to stand-in, smallest 20; 0.000 = board resting on its posts)
+  0.000  tub                      devkit/dk_pcb
+  0.000  tub                      v1_board/v1_pcb
+  0.200  tub                      devkit/dk_header_0
+  0.200  tub                      devkit/dk_header_1
+  0.270  tub                      devkit/dk_dupont_3v3
+  0.270  tub                      devkit/dk_dupont_gpio17
+  0.270  tub                      devkit/dk_dupont_gpio5
+  0.300  lid                      devkit/dk_module
+  0.300  lid                      devkit/dk_usb_uart
+  0.300  lid                      devkit/dk_usb_usb
+  0.300  light_pipe_PWR           v1_board/led_PWR
+  0.300  light_pipe_RX            v1_board/led_RX
+  0.300  light_pipe_TX            v1_board/led_TX
+  0.300  tub                      devkit/dk_usb_uart
+  0.370  tub                      devkit/dk_dupont_gnd
+  0.523  tub                      v1_board/c12
+  0.637  lid                      v1_board/oc_23
+  0.800  tub                      devkit/dk_pins_0
+  0.800  tub                      devkit/dk_pins_1
+  0.989  tub                      v1_board/p1_header

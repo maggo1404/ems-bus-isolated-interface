@@ -28,6 +28,7 @@ An open-source hardware interface designed to safely connect microcontrollers (l
 * `/gerber` - Production-ready Gerber and Drill files (Excellon) for easy PCB manufacturing.
 * `/bom` - Bill of Materials with component specifications.
 * `/assets` - Images and pdf files.
+* `/enclosure_v1_devkit` - 3D-printable PLA enclosure for the V1.0 board plus an ESP32-S3-DevKitC-1 (STL/3MF/STEP, build123d source, German README).
 
 ---
 

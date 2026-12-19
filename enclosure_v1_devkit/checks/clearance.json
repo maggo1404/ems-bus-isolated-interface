@@ -1,0 +1,702 @@
+[
+ {
+  "mm": 0.0,
+  "enclosure": "tub",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 0.0,
+  "enclosure": "tub",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 0.2,
+  "enclosure": "tub",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 0.2,
+  "enclosure": "tub",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 0.27,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "lid",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 0.3,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 0.37,
+  "enclosure": "tub",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 0.523,
+  "enclosure": "tub",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 0.637,
+  "enclosure": "lid",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 0.8,
+  "enclosure": "tub",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 0.8,
+  "enclosure": "tub",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 0.989,
+  "enclosure": "tub",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 1.1,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 1.1,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 1.1,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 1.2,
+  "enclosure": "lid",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 1.2,
+  "enclosure": "tub",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 1.377,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 1.6,
+  "enclosure": "tub",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 1.708,
+  "enclosure": "tub",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 1.737,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 2.358,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part19"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part20"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part21"
+ },
+ {
+  "mm": 2.798,
+  "enclosure": "tub",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 2.798,
+  "enclosure": "tub",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 3.022,
+  "enclosure": "lid",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 3.022,
+  "enclosure": "lid",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 3.022,
+  "enclosure": "lid",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 3.212,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 3.212,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 3.218,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 3.247,
+  "enclosure": "lid",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 3.247,
+  "enclosure": "lid",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 3.8,
+  "enclosure": "lid",
+  "part": "v1_board/v1_pcb"
+ },
+ {
+  "mm": 4.107,
+  "enclosure": "tub",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 4.156,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 4.197,
+  "enclosure": "lid",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 4.318,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 4.348,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 4.348,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 4.348,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 4.348,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 4.904,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_header_1"
+ },
+ {
+  "mm": 4.914,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_pcb"
+ },
+ {
+  "mm": 5.001,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 5.298,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 5.298,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 5.45,
+  "enclosure": "tub",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 5.488,
+  "enclosure": "lid",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 5.745,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/led_TX"
+ },
+ {
+  "mm": 5.745,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 5.86,
+  "enclosure": "tub",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 6.018,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_pins_1"
+ },
+ {
+  "mm": 6.252,
+  "enclosure": "tub",
+  "part": "v1_board/oc_23"
+ },
+ {
+  "mm": 6.315,
+  "enclosure": "tub",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 6.354,
+  "enclosure": "tub",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 7.559,
+  "enclosure": "lid",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 7.998,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 7.998,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 7.998,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_module"
+ },
+ {
+  "mm": 8.059,
+  "enclosure": "lid",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 8.257,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_dupont_gnd"
+ },
+ {
+  "mm": 8.554,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 9.274,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/v1_tht_legs/part21"
+ },
+ {
+  "mm": 9.464,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part21"
+ },
+ {
+  "mm": 10.383,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 10.526,
+  "enclosure": "lid",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 11.0,
+  "enclosure": "lid",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 11.018,
+  "enclosure": "lid",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 11.139,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/led_RX"
+ },
+ {
+  "mm": 11.139,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/led_PWR"
+ },
+ {
+  "mm": 11.56,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 11.8,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 11.8,
+  "enclosure": "lid",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 11.904,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 11.965,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 12.614,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/v1_tht_legs/part21"
+ },
+ {
+  "mm": 13.2,
+  "enclosure": "lid",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 13.337,
+  "enclosure": "lid",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 14.437,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 14.575,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 15.099,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/oc_10"
+ },
+ {
+  "mm": 15.94,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 16.047,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 18.627,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p2_header"
+ },
+ {
+  "mm": 19.176,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/v1_tht_legs/part21"
+ },
+ {
+  "mm": 23.041,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p2_pins"
+ },
+ {
+  "mm": 23.127,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p2_dupont"
+ },
+ {
+  "mm": 23.161,
+  "enclosure": "lid",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 23.866,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 24.191,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 26.698,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 26.698,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 26.818,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_header_0"
+ },
+ {
+  "mm": 27.178,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 27.178,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 27.324,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 27.959,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part20"
+ },
+ {
+  "mm": 27.965,
+  "enclosure": "lid",
+  "part": "v1_board/v1_tht_legs/part19"
+ },
+ {
+  "mm": 28.158,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 28.158,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 28.184,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 28.228,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_dupont_3v3"
+ },
+ {
+  "mm": 28.331,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_pins_0"
+ },
+ {
+  "mm": 29.237,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 29.691,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/v1_tht_legs/part20"
+ },
+ {
+  "mm": 29.754,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 30.012,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_dupont_gpio5"
+ },
+ {
+  "mm": 31.737,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 33.672,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 36.832,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p2_wires"
+ },
+ {
+  "mm": 37.049,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_dupont_gpio17"
+ },
+ {
+  "mm": 37.105,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/c12"
+ },
+ {
+  "mm": 37.602,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/v1_tht_legs/part20"
+ },
+ {
+  "mm": 39.955,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 41.585,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/v1_tht_legs/part19"
+ },
+ {
+  "mm": 42.987,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/v1_tht_legs/part20"
+ },
+ {
+  "mm": 44.611,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 47.772,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 48.535,
+  "enclosure": "light_pipe_PWR",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 49.311,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/v1_tht_legs/part19"
+ },
+ {
+  "mm": 51.901,
+  "enclosure": "light_pipe_PWR",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 52.461,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 53.107,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p1_header"
+ },
+ {
+  "mm": 54.598,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/v1_tht_legs/part19"
+ },
+ {
+  "mm": 55.85,
+  "enclosure": "light_pipe_TX",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 57.812,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
+  "mm": 59.757,
+  "enclosure": "light_pipe_TX",
+  "part": "v1_board/p1_plug"
+ },
+ {
+  "mm": 60.912,
+  "enclosure": "light_pipe_RX",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 65.109,
+  "enclosure": "light_pipe_RX",
+  "part": "v1_board/p1_plug"
+ }
+]
