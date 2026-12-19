@@ -1,4 +1,4 @@
-"""Assembly in place: tub, lid, light pipes (only with led_windows = 1), plus stand-in models of the V1.0 board (with P1 plug,
+"""Assembly in place: tub, lid with its 2-colour inlay, light pipes (only with led_windows = 1), plus stand-in models of the V1.0 board (with P1 plug,
 C12 standing, P2 + Dupont) and the ESP32-S3-DevKitC-1 (pins down, 4 Dupont housings) for the fit
 and clearance checks. The stand-ins are boxes and cylinders, not exact parts.
 """
@@ -8,7 +8,7 @@ from cad import model
 
 from enclosure import (
     DK_X0, DK_Y0, DK_Y1, DK_Z0, DK_Z1, LID_T, PIPE_FLANGE, PIPE_LEN, V1_Z0, V1_Z1, Z_IN1, box, cyl,
-    LED_WINDOWS, dk_xy, light_pipe_body, lid, tub,
+    LED_WINDOWS, dk_xy, inlay_body, light_pipe_body, lid, tub,
 )
 from spec import (
     C12_D, C12_H, C12_STANDOFF, C12_XY, DK_ANT, DK_HDR_T, DK_HDR_V, DK_HDR_W, DK_L, DK_MOD, DK_MOD_H,
@@ -82,6 +82,8 @@ def devkit_parts():
 def assembly():
     t = tub().shape
     l = lid().shape
+    inlay = inlay_body()                       # labels and logo in the second colour (2-colour lid)
+    inlay.label = "lid_inlay"
     pipes = []
     for name, (x, y) in (LEDS.items() if LED_WINDOWS else ()):
         p = bd.Pos(x, y, Z_IN1 + LID_T) * bd.Rot(180, 0, 0) * light_pipe_body()
@@ -89,7 +91,7 @@ def assembly():
         pipes.append(p)
     board = bd.Compound(children=v1_parts(), label="v1_board")
     dk = bd.Compound(children=devkit_parts(), label="devkit")
-    return bd.Compound(children=[t, l, *pipes, board, dk], label="assembly")
+    return bd.Compound(children=[t, l, inlay, *pipes, board, dk], label="assembly")
 
 
 if __name__ == "__main__":

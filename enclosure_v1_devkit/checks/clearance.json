@@ -107,17 +107,17 @@
  {
   "mm": 2.5,
   "enclosure": "tub",
-  "part": "v1_board/v1_tht_legs/part16"
- },
- {
-  "mm": 2.5,
-  "enclosure": "tub",
   "part": "v1_board/v1_tht_legs/part17"
  },
  {
   "mm": 2.5,
   "enclosure": "tub",
   "part": "v1_board/v1_tht_legs/part18"
+ },
+ {
+  "mm": 2.5,
+  "enclosure": "tub",
+  "part": "v1_board/v1_tht_legs/part19"
  },
  {
   "mm": 2.798,
@@ -267,16 +267,16 @@
  {
   "mm": 27.959,
   "enclosure": "lid",
-  "part": "v1_board/v1_tht_legs/part17"
+  "part": "v1_board/v1_tht_legs/part18"
  },
  {
   "mm": 27.965,
   "enclosure": "lid",
-  "part": "v1_board/v1_tht_legs/part16"
+  "part": "v1_board/v1_tht_legs/part17"
  },
  {
   "mm": 28.923,
   "enclosure": "lid",
-  "part": "v1_board/v1_tht_legs/part18"
+  "part": "v1_board/v1_tht_legs/part19"
  }
 ]

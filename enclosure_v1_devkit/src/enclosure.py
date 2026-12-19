@@ -31,6 +31,7 @@ LID_CLR = model.param("lid_lip_clearance", 0.25, min=0.1, max=0.6, unit="mm")
 USB_PORTS = model.param("usb_ports", 0, min=0, max=2)                         # 0 = both sockets, 1 = native USB only, 2 = UART only
 LED_WINDOWS = model.param("led_windows", 0, min=0, max=1)                     # 1 = light pipes for PWR/TX/RX through the lid
 LOGO = model.param("logo", 1, min=0, max=1)                                   # black swan engraving on the lid
+MARK_DEPTH = model.param("mark_depth", 0.6, min=0.4, max=1.2, unit="mm")   # engraving / inlay depth (3 layers of 0.2)
 LOGO_XY = (44.0, 35.0)                                                         # centre on the lid (50 mm logo, above the title)
 USB_W = model.param("usb_cutout_width", 11.4, min=9.5, max=12.4, unit="mm")  # sockets 13.4 mm apart: web = 13.4 - width
 
@@ -62,6 +63,7 @@ PIPE_LEN = Z_IN1 + LID_T - (V1_Z1 + LED_H + 0.3)    # flange top flush with the 
 EARS_X = (8.0, 78.0)
 
 PLA = "#e4e2dc"
+INLAY = "#1d1d1f"                                   # second filament (labels and logo, 2-colour lid)
 
 
 def dk_xy(u, v):
@@ -162,21 +164,42 @@ def lid_body(labels=True):
         cuts.append(cyl(x, y, V1_Z1, z1 + 1, PIPE_D + 0.25))
         cuts.append(cyl(x, y, z1 - PIPE_FLANGE[1], z1 + 1, PIPE_FLANGE[0] + 0.25))
     cuts += [cyl(x, y, z0 - 1, z1 + 1, 3.4) for x, y in BOSSES]
-    # engraving 0.6 mm (reads from outside); where strokes cross, the material between them is
-    # always thin: cosmetic, the slicer prints it as single lines
+    # labels and logo, MARK_DEPTH deep (engraved, or the pocket of the 2-colour inlay)
+    if labels:
+        cuts += lid_marks()
+    lid = lid - cuts
+    lid.label = "lid"
+    return pla(lid)
+
+
+def lid_marks():
+    """Labels and logo as solids from MARK_DEPTH below the lid's outer face to 0.4 above it."""
+    z1 = Z_IN1 + LID_T
     texts = {"EMS": (2.0, P1_Y, 5.0), "EMS-ESP32": (44.0, 3.0, 6.0)}
     if LED_WINDOWS:
         texts.update({"PWR": (37.0, 30.8, 5.0), "TX": (54.61, 23.6, 5.0), "RX": (68.0, 30.8, 5.0)})
     texts.update({name.upper(): (2.5, y, 5.0) for name, y in USB_YS.items()})
-    for text, (x, y, size) in (texts.items() if labels else ()):
-        glyphs = bd.Text(text, font_size=size)
-        cuts.append(bd.Pos(x, y, z1 - 0.6) * bd.extrude(glyphs, 1.0))
-    if labels and LOGO:
+    marks = []
+    for text, (x, y, size) in texts.items():
+        glyphs = bd.Text(text, font_size=size, font_style=bd.FontStyle.BOLD)   # bold: strokes >= 0.7 mm
+        marks.append(bd.Pos(x, y, z1 - MARK_DEPTH) * bd.extrude(glyphs, MARK_DEPTH + 0.4))
+    if LOGO:
         for face in logo_faces():
-            cuts.append(bd.Pos(LOGO_XY[0], LOGO_XY[1], z1 - 0.6) * bd.extrude(face, 1.0, dir=(0, 0, 1)))
-    lid = lid - cuts
-    lid.label = "lid"
-    return pla(lid)
+            marks.append(bd.Pos(LOGO_XY[0], LOGO_XY[1], z1 - MARK_DEPTH)
+                         * bd.extrude(face, MARK_DEPTH + 0.4, dir=(0, 0, 1)))
+    return marks
+
+
+def inlay_body():
+    """Second-colour inlay: exactly fills the pockets of lid_body(), flush with the outer face."""
+    z1 = Z_IN1 + LID_T
+    slab = box(X_OUT0, X_OUT1, Y_OUT0, Y_OUT1, z1 - MARK_DEPTH, z1)
+    marks = lid_marks()
+    inlay = slab & marks[0].fuse(*marks[1:])
+    inlay.label = "inlay"
+    inlay.material = plastics.pla(process=fdm(layer_height_mm=0.2))
+    inlay.color = INLAY
+    return inlay
 
 
 def logo_faces():
@@ -226,6 +249,33 @@ def lid_print_plain():
     return pla(part)
 
 
+def lid_2color_parts():
+    """Body and flush inlay of the 2-colour lid, turned for printing (outer face on the bed)."""
+    flip = bd.Pos(0, 0, Z_IN1 + LID_T) * bd.Rot(180, 0, 0)
+    body = pla(flip * lid_body())
+    body.label = "lid_body"
+    inlay = flip * inlay_body()
+    inlay.label = "lid_inlay"
+    inlay.color = INLAY
+    return body, inlay
+
+
+@model
+def lid_print_2color():
+    """Lid for a 2-colour print (AMS / ACE): body (filament 1) and inlay (filament 2)."""
+    return bd.Compound(children=list(lid_2color_parts()), label="lid_2color")
+
+
+@model
+def lid_print_2color_body():
+    return lid_2color_parts()[0]
+
+
+@model
+def lid_print_2color_inlay():
+    return lid_2color_parts()[1]
+
+
 @model
 def light_pipes_print():
     pipes = [bd.Pos(i * 8.0, 0, 0) * light_pipe_body() for i in range(len(LEDS))]
@@ -239,4 +289,7 @@ if __name__ == "__main__":
     lid()
     lid_print()
     lid_print_plain()
+    lid_print_2color()
+    lid_print_2color_body()
+    lid_print_2color_inlay()
     light_pipes_print()

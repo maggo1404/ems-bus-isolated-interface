@@ -3,10 +3,15 @@ OK tub: printing fdm: 50807.6 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; wa
 == dfm lid_print_plain (fdm, PLA, 0.4 nozzle, 220x220x250)
 OK lid_print_plain: printing fdm: 19134.9 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 1.2, p05 1.2, median 2.4 mm; support ~0 mm3
 == dfm lid_print (fdm, PLA, 0.4 nozzle, 220x220x250)
-FAILED lid_print: 104 error(s), 323 warning(s); printing fdm: 18419.5 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 0.3776, p05 0.7553, median 2.3 mm; support ~710.78 mm3; failed: printing.wall_supported x53, printing.wall_unsupported x51; not checked: measurement_failed x1
-   (lid_print: every finding lies in the 0.6 mm engraving -- text and logo -- none in the functional geometry; lid_print_plain has no engraving)
+FAILED lid_print: 115 error(s), 308 warning(s); printing fdm: 18392.9 mm3, 1 body(ies); overhangs under 45 deg 0 mm2; walls min 0.2816, p05 0.6843, median 2.3 mm; support ~738.05 mm3; failed: printing.wall_supported x60, printing.wall_unsupported x55; not checked: measurement_failed x1
+== dfm lid_print_2color_inlay (fdm, PLA, 0.4 nozzle, 220x220x250)
+FAILED lid_print_2color_inlay: 256 error(s), 83 warning(s); printing fdm: 742.041 mm3, 44 body(ies); overhangs under 45 deg 0 mm2; walls min 0.4404, p05 0.6, median 0.77 mm; support ~0 mm3; failed: printing.wall_unsupported x214, printing.wall_supported x42; not checked: measurement_failed x1
+   (lid_print_2color_inlay: the inlay alone is 0.6 mm high, which the check counts as a wall; it prints inside the body pockets. Narrowest in plane 0.44 mm, 26 spots under 0.6 mm)
+   (lid_print = lid_2color_body: every finding lies in the 0.6 mm labels/logo pockets, none in the functional geometry; lid_print_plain has none)
+== interference lid_2color (body and inlay)
+OK lid_2color: no two parts share volume (2 parts at 1 pose, the boxes of 1 pair met: 1 measured, in 28.43 s, the result kept from the last check of this document)
 == interference assembly (Dupont-on-pin pairs declared as fits)
-OK assembly: no two parts share volume (30 parts at 1 pose, the boxes of 59 pairs met: 1 apart, 56 kept, 1 measured, in 4.93 s)
+OK assembly: no two parts share volume (31 parts at 1 pose, the boxes of 60 pairs met: 1 apart, 57 kept, 1 measured, in 3.65 s)
 == clearance (enclosure part to stand-in, smallest 20; 0.000 = board resting on its posts)
   0.000  tub                      devkit/dk_pcb
   0.000  tub                      v1_board/v1_pcb
