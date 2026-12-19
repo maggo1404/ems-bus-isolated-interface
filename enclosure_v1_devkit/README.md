@@ -6,17 +6,19 @@ mit vier Dupont-Leitungen verbunden. Modelliert mit [text-to-cad](https://github
 (build123d, Skill in `.claude/skills/cad/`).
 
 Getroffene Entscheidungen: V1.0 + DevKit · nebeneinander, Kabel · interne PCB-Antenne · 3D-Druck in **PLA** ·
-nur der **native USB-C-Port** nach außen · Dupont-Stecker **von unten** am DevKit (Stiftleisten wie geliefert) ·
+**beide USB-C-Ports** (nativ „USB“ und „UART“) nach außen · Dupont-Stecker **von unten** am DevKit (Stiftleisten wie geliefert) ·
 **C12 stehend** · **Wandlaschen**.
 
 ![geschlossen](img/closed_iso.png)
+![Anschlussseite: UART, USB, EMS-Stecker](img/ports_left.png)
 ![offen, Draufsicht](img/open_top.png)
 
 ## Maße
 
-- Außen **104,5 × 66,7 × 39,2 mm** (Wanne 36,8 + Deckel 2,4), mit Eck-Schraubdomen 114,5 × 76,8 mm, mit Wandlaschen 96,8 mm tief
+- Außen **104,5 × 66,7 × 39,2 mm** (Wanne 36,8 + Deckel 2,4), mit Eck-Schraubdomen 114,5 × 78,8 mm, mit Wandlaschen 96,8 mm tief
 - Innen 100,5 × 62,7 × 34,8 mm, Wand 2,0 mm, Boden 2,0 mm
 - V1-Platine auf 4 Pfosten (5 mm), Oberseite bei z = 8,6 mm; DevKit-Platine 22,5 mm über dem Boden (Platz für Stiftleiste 2,5 + Dupont 14 + Kabelbogen 6), Oberseite bei z = 26,1 mm
+- Linke Wand: zwei USB-C-Ausschnitte je 11,4 × 5,5 mm + 45°-Dach (Stecker mit Knickschutz bis ca. 11 × 6 mm), 2 mm Steg dazwischen, daneben das P1-Fenster 14 × 15 mm + Dach
 - Bezugssystem: Ursprung = Eagle-Ursprung der V1-Platine (unten links), z = 0 Bodenunterseite
 
 ## Dateien
@@ -39,7 +41,8 @@ Telemetrie von `cad` abschalten: `cad telemetry off` (oder `DO_NOT_TRACK=1`).
 
 Parameter (in `src/enclosure.py` ändern und neu exportieren): `wall`, `floor`, `lid_thickness`, `v1_post_height`,
 `devkit_height` (22,5: Dupont von unten), `p2_dupont_space`, `screw_pilot` (2,5 für M3 selbstschneidend in PLA, 4,0 für
-Gewindeeinsätze), `lid_lip_clearance`, `usb_uart_port` (0 = nativer USB-Port, 1 = UART-Port).
+Gewindeeinsätze), `lid_lip_clearance`, `usb_ports` (0 = beide Buchsen, 1 = nur nativer USB-Port, 2 = nur UART),
+`usb_cutout_width` (11,4 mm; die Buchsen liegen 13,4 mm auseinander, der Steg dazwischen ist 13,4 − Breite).
 
 ## Teileliste
 
@@ -77,7 +80,7 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 2. DevKit mit dem USB-Ende an die linke Wand in den Schacht zwischen Trennwand und Rückwand einsetzen. Es liegt auf 4 Stützen, das Antennenende auf 2 Anschlägen hinter den Stiftleisten.
 3. V1-Platine auf die 4 Pfosten legen und mit 4 × M3 × 6 verschrauben. Leitungen um das Trennwand-Ende (rechts) führen.
 4. Lichtleiter von oben in den Deckel stecken (der Kragen liegt bündig), Deckel aufsetzen und mit 4 × M3 × 12 verschrauben. Ein Finger drückt auf das Modul-Schirmblech, ein Steg auf die USB-Buchsen (je 0,3 mm Luft).
-5. P1-Stecker von außen durch das Fenster stecken. USB-C am nativen Port.
+5. P1-Stecker von außen durch das Fenster stecken. USB-C am nativen Port (Betrieb, Gravur „USB“) oder am UART-Port (serielles Log/Flashen, Gravur „UART“).
 
 ## Isolation und Antenne
 
@@ -90,7 +93,7 @@ Die Leitungen laufen von P2 (rechts) um das Ende der Trennwand herum unter das D
 |---|---|
 | Druckbarkeit Wanne (FDM, PLA, 0,4 mm) | OK, dünnste Wand 1,0 mm, 0 mm² Überhang, keine Stützen |
 | Druckbarkeit Deckel ohne Gravur | OK, dünnste Wand 0,975 mm |
-| Druckbarkeit Deckel mit Gravur | **45 Befunde, alle in der Gravur**: Wo sich Buchstabenstriche kreuzen, wird das Material dazwischen beliebig dünn. Das ist rein kosmetisch; wer es sauber will, nimmt `lid_plain`. |
+| Druckbarkeit Deckel mit Gravur | **48 Befunde, alle in der Gravur**: Wo sich Buchstabenstriche kreuzen, wird das Material dazwischen beliebig dünn. Das ist rein kosmetisch; wer es sauber will, nimmt `lid_plain`. |
 | Druckbarkeit Lichtleiter | OK |
 | Kollision Baugruppe | OK, keine Überschneidung (nur Dupont auf Stift als Passung erklärt) |
 | Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,27 mm (Dupont ↔ Rückwand), 0,3 mm (Deckel ↔ Modul/USB, Lichtleiter ↔ LED), 0,52 mm (C12 ↔ Trennwand) |
@@ -104,7 +107,7 @@ und Bauteile sind nur als Quader und Zylinder modelliert.
 | Annahme | Wert im Modell | Wenn es abweicht |
 |---|---|---|
 | DevKit-Clone = Espressif-Zeichnung ESP32-S3-DevKitC-1 v1.1 | 25,40 × 62,87 mm, Antennenüberstand 6,3 mm, Stiftreihen 1,27 mm vom Rand | `spec.py` (`DK_W`, `DK_L`, `DK_ANT`, `DK_MOD`) |
-| Lage der USB-C-Buchsen | Mitte 19,4 mm (nativ) bzw. 6,0 mm (UART) von der 3V3-Reihen-Kante; Buchse ragt 0,7 mm über die Platine | `DK_USB_U`, `DK_USB_OVERHANG`; ist der native Port die andere Buchse: `usb_uart_port = 1` |
+| Lage der USB-C-Buchsen | Mitte 19,4 mm (nativ) bzw. 6,0 mm (UART) von der 3V3-Reihen-Kante; Buchse ragt 0,7 mm über die Platine | `DK_USB_U`, `DK_USB_OVERHANG`; sind die Buchsen am Clone vertauscht, nur die Gravur auf dem Deckel tauschen (Schlüssel in `DK_USB_U`) |
 | DevKit-Unterseite zwischen den Stiftreihen frei | Stützen 7 und 18,4 mm vom Rand, 10 und 48 mm vom USB-Ende | Stützenlage in `tub_body()` |
 | C12 | Ø13 × 26 mm, 1 mm über der Platine | Ø16 passt nicht (Trennwand); Höhe > 27 mm: `Z_IN1` wächst automatisch |
 | P1-Gegenstecker | 11,5 breit × 14 hoch | Fenster ist 14 × 15 mm + Dach |

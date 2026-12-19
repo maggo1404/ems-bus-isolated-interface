@@ -25,7 +25,8 @@ DK_UNDER = model.param("devkit_height", 22.5, min=10, max=30, unit="mm")     # f
 P2_SPACE = model.param("p2_dupont_space", 17.0, min=10, max=30, unit="mm")   # pin tips -> right wall
 PILOT = model.param("screw_pilot", 2.5, min=2.0, max=4.2, unit="mm")         # M3 self-tapping; 4.0 for heat-set inserts
 LID_CLR = model.param("lid_lip_clearance", 0.25, min=0.1, max=0.6, unit="mm")
-USB_UART = model.param("usb_uart_port", 0, min=0, max=1)                     # 0 = native USB socket, 1 = UART socket
+USB_PORTS = model.param("usb_ports", 0, min=0, max=2)                         # 0 = both sockets, 1 = native USB only, 2 = UART only
+USB_W = model.param("usb_cutout_width", 11.4, min=9.5, max=12.4, unit="mm")  # sockets 13.4 mm apart: web = 13.4 - width
 
 # ---------------------------------------------------------------- layout (derived, mm)
 X_IN0 = P1_BODY[0] - 0.4                       # left inner wall, 0.4 mm before the P1 header face
@@ -45,8 +46,8 @@ Z_IN1 = max(V1_Z1 + C12_STANDOFF + C12_H + 1.2, DK_Z1 + DK_MOD_H + 4.0)   # lid 
 X_OUT0, X_OUT1 = X_IN0 - WALL, X_IN1 + WALL
 Y_OUT0, Y_OUT1 = Y_IN0 - WALL, Y_IN1 + WALL
 BOSS_D = 8.0
-BOSSES = tuple((x + sx, y + sy) for x, sx in ((X_OUT0, -1.0), (X_OUT1, 1.0)) for y, sy in ((Y_OUT0, -1.0), (Y_OUT1, 1.0)))
-USB_Y = DK_Y1 - (DK_USB_U["uart"] if USB_UART else DK_USB_U["usb"])
+BOSSES = tuple((x + sx, y + sy) for x, sx in ((X_OUT0, -1.0), (X_OUT1, 1.0)) for y, sy in ((Y_OUT0, -2.0), (Y_OUT1, 2.0)))
+USB_YS = {name: DK_Y1 - DK_USB_U[name] for name in (("usb", "uart"), ("usb",), ("uart",))[USB_PORTS]}
 USB_Z = DK_Z1 + DK_USB_H / 2
 MODULE_XY = (DK_X0 + 51.0, DK_Y1 - (DK_MOD[0] + DK_MOD[1]) / 2)
 PIPE_D = 3.0
@@ -117,8 +118,9 @@ def tub_body():
     cuts = []
     # P1 plug window (left wall), roof on top
     cuts.append(roof_opening_x(X_OUT0 - 1, X_IN0 + 0.5, P1_Y, P1_PLUG_W + 2.5, V1_Z1 - 1.0, V1_Z1 + P1_PLUG_H + 1.0))
-    # USB-C cut-out 12 x 5.5 (+ 45 deg roof, apex 1 mm under the rim) centred on the chosen socket
-    cuts.append(roof_opening_x(X_OUT0 - 1, X_IN0 + 0.5, USB_Y, 12.0, USB_Z - 3.5, USB_Z + 2.0))
+    # USB-C cut-outs USB_W x 5.5 (+ 45 deg roof, apex >= 1 mm under the rim), one per socket
+    for y in USB_YS.values():
+        cuts.append(roof_opening_x(X_OUT0 - 1, X_IN0 + 0.5, y, USB_W, USB_Z - 3.5, USB_Z + 2.0))
     # pilot holes: V1 posts and lid bosses
     cuts += [cyl(x, y, 1.0, V1_Z0 + 0.1, PILOT) for x, y in V1_HOLES]
     cuts += [cyl(x, y, Z_IN1 - 10.0, Z_IN1 + 0.1, PILOT) for x, y in BOSSES]
@@ -156,7 +158,8 @@ def lid_body(labels=True):
     # engraving 0.6 mm (reads from outside); where strokes cross, the material between them is
     # always thin: cosmetic, the slicer prints it as single lines
     texts = {"PWR": (37.0, 30.8, 5.0), "TX": (54.61, 23.6, 5.0), "RX": (68.0, 30.8, 5.0),
-             "EMS": (2.0, P1_Y, 5.0), "USB": (2.0, USB_Y, 5.0), "EMS-ESP32": (44.0, 3.0, 6.0)}
+             "EMS": (2.0, P1_Y, 5.0), "EMS-ESP32": (44.0, 3.0, 6.0)}
+    texts.update({name.upper(): (2.5, y, 5.0) for name, y in USB_YS.items()})
     for text, (x, y, size) in (texts.items() if labels else ()):
         glyphs = bd.Text(text, font_size=size)
         cuts.append(bd.Pos(x, y, z1 - 0.6) * bd.extrude(glyphs, 1.0))

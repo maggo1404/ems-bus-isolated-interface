@@ -65,11 +65,6 @@
   "part": "v1_board/led_TX"
  },
  {
-  "mm": 0.3,
-  "enclosure": "tub",
-  "part": "devkit/dk_usb_uart"
- },
- {
   "mm": 0.37,
   "enclosure": "tub",
   "part": "devkit/dk_dupont_gnd"
@@ -115,6 +110,16 @@
   "part": "v1_board/v1_pcb"
  },
  {
+  "mm": 1.17,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_uart"
+ },
+ {
+  "mm": 1.17,
+  "enclosure": "tub",
+  "part": "devkit/dk_usb_usb"
+ },
+ {
   "mm": 1.2,
   "enclosure": "lid",
   "part": "v1_board/c12"
@@ -123,11 +128,6 @@
   "mm": 1.2,
   "enclosure": "tub",
   "part": "v1_board/p1_plug"
- },
- {
-  "mm": 1.377,
-  "enclosure": "tub",
-  "part": "devkit/dk_usb_usb"
  },
  {
   "mm": 1.6,
