@@ -11,7 +11,7 @@ from enclosure import (
     LED_WINDOWS, dk_xy, inlay_body, light_pipe_body, lid, tub,
 )
 from spec import (
-    C12_D, C12_H, C12_STANDOFF, C12_XY, DK_ANT, DK_HDR_T, DK_HDR_V, DK_HDR_W, DK_L, DK_MOD, DK_MOD_H,
+    C12_D, C12_H, C12_STANDOFF, C12_XY, DK_ANT, DK_HDR_T, DK_HDR_U, DK_HDR_V, DK_HDR_W, DK_L, DK_MOD, DK_MOD_H,
     DK_PIN_BELOW, DK_ROW_U, DK_USB_DEPTH, DK_USB_H, DK_USB_OVERHANG, DK_USB_U, DK_USB_W, DK_W,
     DK_WIRES, DUPONT_L, DUPONT_W, LEDS, P1_BODY, P1_BODY_H, P1_PIN_X, P1_PLUG_H, P1_PLUG_L,
     P1_PLUG_W, P1_Y, P2_PIN_TIP_X, P2_X, P2_Y, PCB_T, V1_H, V1_HOLE_D, V1_HOLES, V1_W, dk_pin_v,
@@ -64,7 +64,7 @@ def devkit_parts():
     for name, uc in DK_USB_U.items():
         parts.append(named(dk_box(uc - DK_USB_W / 2, uc + DK_USB_W / 2, -DK_USB_OVERHANG, DK_USB_DEPTH - DK_USB_OVERHANG,
                                   DK_Z1, DK_Z1 + DK_USB_H), f"dk_usb_{name}", "#c0c0c0"))
-    for i, (a, b) in enumerate(((0, DK_HDR_W), (DK_W - DK_HDR_W, DK_W))):
+    for i, (a, b) in enumerate(DK_HDR_U):
         parts.append(named(dk_box(a, b, DK_HDR_V[0], DK_HDR_V[1], DK_Z0 - DK_HDR_T, DK_Z0), f"dk_header_{i}", "#111111"))
         uc = DK_ROW_U[i]
         parts.append(named(dk_box(uc - 0.32, uc + 0.32, DK_HDR_V[0] + 0.6, DK_HDR_V[1] - 0.6, DK_Z0 - DK_PIN_BELOW,

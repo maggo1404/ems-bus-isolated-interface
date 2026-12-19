@@ -14,8 +14,8 @@ from bd_materials.processes import fdm
 from cad import model
 
 from spec import (
-    C12_D, C12_H, C12_STANDOFF, C12_XY, DK_ANT, DK_HDR_V, DK_HDR_W, DK_L, DK_MOD, DK_MOD_H,
-    DK_USB_H, DK_USB_OVERHANG, DK_USB_U, DK_W, DUPONT_L, LED_H, LEDS, P1_BODY, P1_PLUG_H,
+    C12_D, C12_H, C12_STANDOFF, C12_XY, DK_ANT, DK_HDR_U, DK_HDR_V, DK_HDR_W, DK_L, DK_MOD, DK_MOD_H,
+    DK_ROW_U, DK_USB_H, DK_USB_OVERHANG, DK_USB_U, DK_W, DUPONT_L, DUPONT_W, LED_H, LEDS, P1_BODY, P1_PLUG_H,
     P1_PLUG_W, P1_Y, P2_PIN_TIP_X, PCB_T, V1_H, V1_HOLES,
 )
 
@@ -32,7 +32,6 @@ USB_PORTS = model.param("usb_ports", 0, min=0, max=2)                         # 
 LED_WINDOWS = model.param("led_windows", 0, min=0, max=1)                     # 1 = light pipes for PWR/TX/RX through the lid
 LOGO = model.param("logo", 1, min=0, max=1)                                   # black swan engraving on the lid
 MARK_DEPTH = model.param("mark_depth", 0.6, min=0.4, max=1.2, unit="mm")   # engraving / inlay depth (3 layers of 0.2)
-LOGO_XY = (44.0, 35.0)                                                         # centre on the lid (50 mm logo, above the title)
 USB_W = model.param("usb_cutout_width", 11.4, min=9.5, max=12.4, unit="mm")  # sockets 13.4 mm apart: web = 13.4 - width
 
 # ---------------------------------------------------------------- layout (derived, mm)
@@ -41,9 +40,12 @@ X_IN1 = P2_PIN_TIP_X + P2_SPACE                # right inner wall
 Y_IN0 = -0.4
 PART_Y0 = V1_H + 1.0                           # partition between V1 (EMS side) and the DevKit
 PART_T = 1.6
-DK_Y0 = PART_Y0 + PART_T + 0.4                 # DevKit edges (Y), DevKit local u runs -Y
+# headers / Dupont housings stick out past the DevKit edge when the rows sit close to it (clone: 0.41 mm)
+DK_EDGE_OVER = max(0.0, DUPONT_W / 2 - min(DK_ROW_U[0], DK_W - DK_ROW_U[1]))
+DK_Y0 = PART_Y0 + PART_T + 0.4 + DK_EDGE_OVER  # DevKit edges (Y), DevKit local u runs -Y
 DK_Y1 = DK_Y0 + DK_W
-Y_IN1 = DK_Y1 + 0.3
+Y_IN1 = DK_Y1 + 0.3 + DK_EDGE_OVER
+LOGO_XY = (44.0, (Y_IN1 + 7.5) / 2)            # logo centre: middle between the title and the back wall
 DK_X0 = X_IN0 + DK_USB_OVERHANG + 0.3          # DevKit USB end (local v = 0)
 V1_Z0 = FLOOR + POST_H                          # V1 board bottom / top
 V1_Z1 = V1_Z0 + PCB_T
@@ -107,11 +109,11 @@ def tub_body():
     adds.append(box(X_IN0 - 0.5, 56.0, PART_Y0, PART_Y0 + PART_T, FLOOR - 0.5, Z_IN1 - 3.5))
     # DevKit support posts (between the pin rows, nothing on the DevKit bottom there)
     for v in (10.0, 48.0):
-        for u in (7.0, 18.4):
+        for u in (DK_W / 2 - 5.7, DK_W / 2 + 5.7):
             adds.append(cyl(*dk_xy(u, v), FLOOR - 0.5, DK_Z0, 5.0))
     # end stops behind the two header strips at the antenna end, 0.2 mm under the DevKit PCB
     xs0 = DK_X0 + DK_HDR_V[1] + 0.2
-    for u0, u1 in ((0.3, DK_HDR_W - 0.3), (DK_W - DK_HDR_W + 0.3, DK_W - 0.3)):
+    for u0, u1 in ((a + 0.3, b - 0.3) for a, b in DK_HDR_U):
         y1, y0 = DK_Y1 - u0, DK_Y1 - u1
         adds.append(box(xs0, xs0 + 2.8, y0, min(y1 + 1.0, Y_IN1 + 0.5), FLOOR - 0.5, DK_Z0 - 0.2))
     # wall-mount ears (floor level, long sides, not at the antenna)

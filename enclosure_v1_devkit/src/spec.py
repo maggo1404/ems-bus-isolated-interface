@@ -6,9 +6,10 @@ board outline) is X = 0, Y = 0. Z = 0 is the outside of the enclosure floor. Uni
 Sources
 - V1.0 board: outline, holes, P1/P2/C12/LED positions read from hardware/EMSinterface_V1.0.brd.
 - ESP32-S3-DevKitC-1: Espressif dimension drawing DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf
-  (board 25.40 x 62.87, headers on the bottom, module antenna overhangs 6.3 mm).
-  The diymore "N16R8" board is a clone with two USB-C sockets; its dimensions are assumed to
-  match the Espressif drawing (to be measured, see README).
+  (board 25.40 x 62.87, rows 22.86 apart, headers on the bottom, module antenna overhangs 6.3 mm).
+  The diymore "N16R8" clone is wider: board measured 27.18 mm across the rows, pin rows 25.4 mm
+  (1 inch) apart and centred (0.89 mm pin centre to edge). USB sockets and module are assumed
+  centred as on the Espressif board; length and lengthwise positions from the drawing.
 """
 
 # ---------------------------------------------------------------- V1.0 interface board
@@ -49,18 +50,20 @@ LED_H = 0.8
 V1_BARRIER_X = 52.07
 
 # ---------------------------------------------------------------- ESP32-S3-DevKitC-1
-DK_W = 25.40             # across the pin rows (DevKit local u)
+DK_W = 27.18             # across the pin rows (DevKit local u), measured on the diymore clone
 DK_L = 62.865            # PCB length (DevKit local v, v = 0 at the USB end)
 DK_ANT = 6.29            # module antenna overhang beyond the PCB end
-DK_MOD = (3.75, 21.75, 43.65, 69.155)     # module u0, u1, v0, v1 (Espressif DXF)
+DK_ROW_PITCH = 25.40                      # pin row centre to centre (Espressif board: 22.86)
+DK_MOD = (DK_W / 2 - 9.0, DK_W / 2 + 9.0, 43.65, 69.155)   # module u0, u1, v0, v1 (18 mm module, centred)
 DK_MOD_H = 3.1
-DK_ROW_U = (1.27, 24.13)                  # pin rows: u = 1.27 (3V3 row), u = 24.13 (GND/TX/RX row)
+DK_ROW_U = ((DK_W - DK_ROW_PITCH) / 2, (DK_W + DK_ROW_PITCH) / 2)   # pin rows: 3V3 row, GND/TX/RX row
 DK_PIN1_V = 61.30                         # pin 1 (3V3 / G) nearest the antenna; pin n: v = 61.30 - (n-1)*2.54
 DK_HDR_V = (6.37, 62.89)                  # header plastic along v (bottom side)
-DK_HDR_W = 3.05                           # header plastic width across u
+DK_HDR_W = 2.54                           # header plastic width across u, centred on the row
+DK_HDR_U = tuple((u - DK_HDR_W / 2, u + DK_HDR_W / 2) for u in DK_ROW_U)
 DK_HDR_T = 2.5                            # header plastic thickness under the PCB
 DK_PIN_BELOW = 8.5                        # pins below the PCB bottom (2.5 plastic + 6 pin)
-DK_USB_U = {"usb": 19.40, "uart": 6.00}   # USB socket centres (Espressif: J4 USB right, J2 UART left)
+DK_USB_U = {"usb": DK_W / 2 + 6.70, "uart": DK_W / 2 - 6.70}   # socket centres, 13.4 apart, centred (Espressif: J4 USB, J2 UART)
 DK_USB_W = 8.94                           # USB-C receptacle
 DK_USB_H = 3.26
 DK_USB_OVERHANG = 0.7                     # socket front beyond the PCB edge (clone, assumed)

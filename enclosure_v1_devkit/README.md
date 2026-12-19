@@ -16,8 +16,8 @@ Getroffene Entscheidungen: V1.0 + DevKit · nebeneinander, Kabel · interne PCB-
 
 ## Maße
 
-- Außen **104,5 × 66,7 × 39,2 mm** (Wanne 36,8 + Deckel 2,4), mit Eck-Schraubdomen 114,5 × 78,8 mm, mit Wandlaschen 96,8 mm tief
-- Innen 100,5 × 62,7 × 34,8 mm, Wand 2,0 mm, Boden 2,0 mm
+- Außen **104,5 × 69,3 × 39,2 mm** (Wanne 36,8 + Deckel 2,4), mit Eck-Schraubdomen 114,5 × 81,4 mm, mit Wandlaschen 99,3 mm tief
+- Innen 100,5 × 65,3 × 34,8 mm, Wand 2,0 mm, Boden 2,0 mm
 - V1-Platine auf 4 Pfosten (5 mm), Oberseite bei z = 8,6 mm; DevKit-Platine 22,5 mm über dem Boden (Platz für Stiftleiste 2,5 + Dupont 14 + Kabelbogen 6), Oberseite bei z = 26,1 mm
 - Linke Wand: zwei USB-C-Ausschnitte je 11,4 × 5,5 mm + 45°-Dach (Stecker mit Knickschutz bis ca. 11 × 6 mm), 2 mm Steg dazwischen, daneben das P1-Fenster 14 × 15 mm + Dach
 - Bezugssystem: Ursprung = Eagle-Ursprung der V1-Platine (unten links), z = 0 Bodenunterseite
@@ -125,7 +125,7 @@ Die Einlage ist im Slicer nicht ausprobiert: Prüfe in der Vorschau die ersten 3
 | Druckbarkeit Deckel mit Gravur | **115 Befunde, alle in den obersten 0,6 mm (Gravur)**: Engstellen im Logo (bis 0,28 mm) und Stellen, an denen sich Buchstabenstriche treffen. Das ist rein kosmetisch und betrifft nicht die Festigkeit. Die längste Brücke ist 10,5 mm über der Wasserfläche des Logos. Wer es sauber will, nimmt `lid_plain`. |
 | Zweifarbiger Deckel | Körper wie der gravierte Deckel; Einlage und Körper überschneiden sich nicht. Die Einlage allein wird beanstandet, weil sie nur 0,6 mm hoch ist; sie wird aber in den Taschen des Körpers gedruckt. Schmalste Stelle in der Fläche 0,44 mm, 26 Stellen unter 0,6 mm |
 | Kollision Baugruppe | OK, keine Überschneidung (nur Dupont auf Stift als Passung erklärt) |
-| Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,27 mm (Dupont ↔ Rückwand), 0,3 mm (Deckel ↔ Modul/USB), 0,52 mm (C12 ↔ Trennwand) |
+| Mindestabstände Gehäuse ↔ Bauteile | 0,2 mm (DevKit-Leiste ↔ Anschlag), 0,3 mm (Dupont ↔ Rückwand, Deckel ↔ Modul/USB), 0,4 mm (Dupont ↔ Trennwand), 0,52 mm (C12 ↔ Trennwand) |
 
 Die Regeln sind allgemeine Druckregeln (text-to-cad), keine Vorgaben eines bestimmten Druckers.
 Nicht geprüft: Toleranzen deines Druckers, die Schraubfestigkeit in PLA und die echten Bauteile. Die Platinen
@@ -135,9 +135,9 @@ und Bauteile sind nur als Quader und Zylinder modelliert.
 
 | Annahme | Wert im Modell | Wenn es abweicht |
 |---|---|---|
-| DevKit-Clone = Espressif-Zeichnung ESP32-S3-DevKitC-1 v1.1 | 25,40 × 62,87 mm, Antennenüberstand 6,3 mm, Stiftreihen 1,27 mm vom Rand | `spec.py` (`DK_W`, `DK_L`, `DK_ANT`, `DK_MOD`) |
-| Lage der USB-C-Buchsen | Mitte 19,4 mm (nativ) bzw. 6,0 mm (UART) von der 3V3-Reihen-Kante; Buchse ragt 0,7 mm über die Platine | `DK_USB_U`, `DK_USB_OVERHANG`; sind die Buchsen am Clone vertauscht, nur die Gravur auf dem Deckel tauschen (Schlüssel in `DK_USB_U`) |
-| DevKit-Unterseite zwischen den Stiftreihen frei | Stützen 7 und 18,4 mm vom Rand, 10 und 48 mm vom USB-Ende | Stützenlage in `tub_body()` |
+| DevKit-Clone (diymore) | **Breite 27,18 mm gemessen**, Stiftreihen 25,4 mm auseinander und mittig (0,89 mm Stiftmitte bis Rand; Stiftleisten und Dupont-Gehäuse ragen dadurch 0,4 mm über den Rand, das Gehäuse lässt Platz dafür). Länge 62,87 mm, Antennenüberstand 6,3 mm und Modul (18 mm breit, mittig) aus der Espressif-Zeichnung v1.1, die selbst 25,40 mm breit ist (Reihen 22,86 mm) | `spec.py` (`DK_W`, `DK_ROW_PITCH`, `DK_L`, `DK_ANT`, `DK_MOD`) |
+| Lage der USB-C-Buchsen | 13,4 mm auseinander, mittig: 20,3 mm (nativ) bzw. 6,9 mm (UART) von der Kante auf der 3V3-Seite; Buchse ragt 0,7 mm über die Platine | `DK_USB_U`, `DK_USB_OVERHANG`; sind die Buchsen am Clone vertauscht, nur die Gravur auf dem Deckel tauschen (Schlüssel in `DK_USB_U`) |
+| DevKit-Unterseite zwischen den Stiftreihen frei | Stützen 7,9 und 19,3 mm vom Rand (Mitte ± 5,7), 10 und 48 mm vom USB-Ende | Stützenlage in `tub_body()` |
 | C12 | Ø13 × 26 mm, 1 mm über der Platine | Ø16 passt nicht (Trennwand); Höhe > 27 mm: `Z_IN1` wächst automatisch |
 | P1-Gegenstecker | 11,5 breit × 14 hoch | Fenster ist 14 × 15 mm + Dach |
 | P2-Winkelstifte + Dupont | Stiftspitzen 8 mm über der Platinenkante, Dupont 14 mm | `P2_PIN_TIP_X`, `p2_dupont_space` |
